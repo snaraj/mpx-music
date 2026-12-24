@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MPX — A home for your music</title>
+<meta name="description" content="A personal music player for the records you own. Browse the sleeves, follow the credits and keep a copy close when you go offline.">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5ef;--ink:#171b1b;--sub:#555954;--red:#c63818;--line:#c9cbc1;--serif:'Iowan Old Style','Palatino Linotype','Times New Roman',serif}
+html{background:var(--paper);color:var(--ink);font:100%/1.55 'Helvetica Neue',Helvetica,Arial,sans-serif;scroll-behavior:smooth;scroll-padding-top:1.8rem}
+body,h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-underline-offset:5px}
+a:hover,summary:hover{color:var(--red)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:6px}
+.wrap{width:min(90%,84rem);margin:auto}
+header,footer,.brand,nav,.controls,.caption{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);min-height:6.2rem}
+header a,footer a{text-decoration:none}
+.brand{font-size:1.87rem;letter-spacing:-.075em;font-weight:800;line-height:1;gap:.45rem}
+.brand img{width:2.8rem;height:auto}
+nav{gap:clamp(1.25rem,3.1vw,3.6rem);font-size:.975rem;font-weight:500}
+nav a:hover,footer a:hover{text-decoration:underline}
+.access{color:var(--red)}
+.hero{display:grid;grid-template-columns:44% 56%;align-items:center;min-height:clamp(38rem,73svh,54rem);padding-block:clamp(3.5rem,6vw,6.9rem);isolation:isolate}
+.intro{position:relative;z-index:1}
+.eyebrow,.caption,.key{font:500 .81rem/1.3 'SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:.075em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:.8rem;color:var(--sub)}
+.eyebrow:before{content:'';height:2px;width:2rem;background:currentColor}
+h1,h2{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(4.7rem,8.45vw,8rem);line-height:.92;letter-spacing:-.064em;margin:1.6rem 0 1.8rem -.045em}
+em{font-weight:400;color:var(--red)}
+.intro p{max-width:23em;width:92%;font-size:clamp(1.075rem,1.37vw,1.27rem);color:#444843;line-height:1.55;letter-spacing:-.017em}
+.button{display:inline-flex;border-radius:5rem;margin-top:2.1rem;padding:1rem 1.66rem;background:var(--ink);color:white;line-height:1.4;text-decoration:none;font-weight:500;transition:background .2s}
+.button:hover{background:var(--red);color:white}
+.player{width:100%;position:relative;margin:0;min-width:0;border:none;padding:0}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;white-space:nowrap;clip-path:inset(50%);padding:0;margin:-1px}
+.scene{width:100%;position:relative;aspect-ratio:1.478}
+.disc,.cover{position:absolute;aspect-ratio:1;top:0}
+.disc{width:63%;right:1.5%;top:4%;background:repeating-radial-gradient(#0002 0px,#fff1 1px,#1113 1.6px,#0004 2.15px),conic-gradient(from 20deg,#0c0c0c,#292929 22deg,#070808 44deg,#171819 96deg,#424243 120deg,#121314 141deg,#080909 163deg,#303032 201deg,#0e0f10 216deg,#151617 265deg,#454645 301deg,#151516 316deg,#080909);box-shadow:inset 0 0 0 3px #101111,inset 0 0 0 4px #5556,inset 0 0 0 6px #090a0b,4px 14px 22px #171b1b40,2px 2px 4px #1f252672;border-radius:100%}
+.disc:before,.disc:after{content:'';position:absolute;border-radius:50%}
+.disc:before{inset:30%;border:1px solid #050606;box-shadow:0 0 0 3px #0003,0 0 0 1.5vw #10111142,0 0 0 1.58vw #0009,0 0 0 4.9vw #0001,0 0 0 4.99vw #0009,0 0 0 6.9vw #0001,0 0 0 7vw #0006}
+.disc:after{inset:34%;background:radial-gradient(circle,#ede9dc 3%,#281905 3.6%, transparent 4%,transparent 32%,#1c141120 33%,transparent 34% 84%,#151510 85%),var(--label,#f08143);box-shadow:0 0 0 2px #0006}
+.cover{width:67%;top:1%;left:3.5%;transform:rotate(-4deg);box-shadow:1px 3px 2px #14121151,9px 17px 19px -6px #1b191551,2px 25px 37px #181a1827,23px 0 19px -10px #0007;background:#102933}
+.cover:after{position:absolute;content:'';inset:0;pointer-events:none;background:linear-gradient(90deg,#fff1,transparent .55%,#0003 .77%,#fff2 1%,transparent 1.9%,transparent 99%,#0003),linear-gradient(130deg,#fff2,transparent 30%);border:1px solid #0002}
+.cover img{height:100%;width:100%;display:block}
+.cover img,.caption span{display:none}
+#tidal:checked~.scene .tidal,#veil:checked~.scene .veil,#radius:checked~.scene .radius,#tidal:checked~.controls .tidal,#veil:checked~.controls .veil,#radius:checked~.controls .radius{display:block}
+#veil:checked~.scene{--label:#cec8fa}
+#radius:checked~.scene{--label:#f4e8b7}
+.controls{gap:1rem;margin:clamp(2.5rem,3.6vw,4rem) 2% 0 5%}
+.controls label{display:block;cursor:pointer;box-shadow:0 2px 5px #1010102a;outline:2px solid transparent;outline-offset:4px;transition:transform .2s}
+.controls label:hover{transform:translateY(-3px)}
+.controls img{width:clamp(2.9rem,3.6vw,3.7rem);height:auto;display:block}
+#tidal:checked~.controls [for=tidal],#veil:checked~.controls [for=veil],#radius:checked~.controls [for=radius]{outline-color:var(--red)}
+#tidal:focus-visible~.controls [for=tidal],#veil:focus-visible~.controls [for=veil],#radius:focus-visible~.controls [for=radius]{outline:3px solid var(--ink)}
+.caption{margin-left:auto;text-align:right;color:var(--sub);font-size:.75rem;letter-spacing:.07em;line-height:1.5}
+.caption b{display:block;color:var(--ink);font-weight:600}
+.about{display:grid;grid-template-columns:44% 56%;padding-block:clamp(3rem,6vw,6.5rem);border-top:1px solid var(--line)}
+h2{font-size:clamp(3.1rem,5.2vw,5rem);line-height:1;letter-spacing:-.05em;margin:0 0 1.1rem}
+.about>div:first-child{padding-right:12%}
+.about p{color:var(--sub);max-width:29rem;font-size:1.1rem}
+details{border-block-end:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:-.032em;display:flex;justify-content:space-between;align-items:center;gap:1em;padding:1.25rem 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--red);font-weight:300}
+details[open] summary:after{content:'−'}
+details p{max-width:40rem!important;padding:0 3rem 1.5rem 0}
+details:first-child summary{padding-top:0}
+#preview{background:#132422;color:#fffef6}
+#preview .wrap{padding-block:clamp(3.2rem,6vw,6rem);display:grid;grid-template-columns:44% 56%;align-items:center}
+#preview h2{margin:0}
+#preview p{max-width:34em;color:#e1e5db;font-size:1.13rem}
+footer{border:none;font-size:.97rem}
+@media(max-width:840px){.hero,.about,#preview .wrap{grid-template-columns:1fr;gap:2.5rem}
+.hero{padding-block:3.1rem;gap:3.3rem}
+.intro p{width:auto;max-width:28em}
+h1{font-size:clamp(4.05rem,12vw,6rem);margin-block:1.4rem}
+.player{max-width:35rem;justify-self:center}
+.button{margin-top:1.5rem;padding:.85rem 1.35rem}
+#preview .wrap{gap:1.4rem}
+header{min-height:5rem}
+nav{gap:1.3rem}
+.controls{margin-left:3%;margin-right:0}}
+@media(max-width:520px){.wrap{width:89%}.brand{font-size:1.54rem}.brand img{width:2.2rem}nav{font-size:.9rem}nav a:first-child{display:none}.controls{gap:.85rem}.caption{font-size:.75rem;letter-spacing:0}.controls img{width:2.65rem}details p{padding-right:0}.about>div:first-child{padding-right:0}}
+@media(max-width:360px){.controls{gap:.63rem}.controls img{width:2.3rem}.caption{max-width:7.8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" aria-label="MPX home" href="#top"><img src="mark.svg" width="68" height="52" alt="">MPX</a>
+  <nav aria-label="Main"><a href="#player">Inside MPX</a><a class="access" href="#preview">Private preview</a></nav>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="welcome">
+  <div class="intro">
+    <div class="eyebrow">Personal music player</div>
+    <h1 id="welcome">A home for<br>your <em>music.</em></h1>
+    <p>MPX brings the records you own into one library. Browse by sleeve, follow the credits and hear the edition you picked.</p>
+    <a class="button" href="#player">Explore MPX</a>
+  </div>
+  <fieldset class="player">
+    <legend class="sr">Choose an illustrated sleeve to preview</legend>
+    <input type="radio" class="sr" name="sleeve" id="tidal" checked>
+    <input type="radio" class="sr" name="sleeve" id="radius">
+    <input type="radio" class="sr" name="sleeve" id="veil">
+    <div class="scene" aria-hidden="true">
+      <div class="disc"></div>
+      <div class="cover">
+        <img class="tidal" src="tidal.svg" alt="">
+        <img class="radius" src="radius.svg" alt="">
+        <img class="veil" src="veil.svg" alt="">
+      </div>
+    </div>
+    <div class="controls">
+      <label for="tidal"><img src="tidal.svg" alt="Tidal Memory by Elio Vale"></label>
+      <label for="radius"><img src="radius.svg" alt="Radius by The Short Wave"></label>
+      <label for="veil"><img src="veil.svg" alt="Veil by Aster Lake"></label>
+      <div class="caption" aria-live="polite">
+        <span class="tidal"><b>Tidal Memory</b>Elio Vale</span>
+        <span class="radius"><b>Radius</b>The Short Wave</span>
+        <span class="veil"><b>Veil</b>Aster Lake</span>
+      </div>
+    </div>
+  </fieldset>
+</section>
+<section id="player" class="about wrap" aria-labelledby="inside">
+  <div>
+    <h2 id="inside">Inside MPX</h2>
+    <p>Start with a folder of music. The indexed player gives each copy a place on your shelf and leaves the original files untouched.</p>
+  </div>
+  <div>
+    <details open>
+      <summary>Find the right pressing</summary>
+      <p>Keep the first pressing beside the remaster. Explore cover art, compare editions and read the credits and liner notes available in your collection.</p>
+    </details>
+    <details>
+      <summary>Organize the way you listen</summary>
+      <p>Filter by genre, label, year or a field of your own. Save a view for later and preview a tag change across every matching track before you commit it to MPX.</p>
+    </details>
+    <details>
+      <summary>Take a track offline</summary>
+      <p>Build a queue, follow lyrics when available and save a track with its artwork. MPX checks the copy before saving it. A title change on that copy stays on that device.</p>
+    </details>
+  </div>
+</section>
+<section id="preview" aria-labelledby="access">
+  <div class="wrap">
+    <h2 id="access">Private preview</h2>
+    <p>MPX is in early testing with personal libraries. The player is available to private testers only. The sleeves above are original illustrations for this preview.</p>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <a class="brand" aria-label="MPX home" href="#top"><img src="mark.svg" width="68" height="52" alt="">MPX</a>
+  <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>
