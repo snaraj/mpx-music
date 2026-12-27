@@ -37,7 +37,7 @@ header,footer,.brand,nav,.controls,.caption{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);min-height:6.2rem}
 header a,footer a{text-decoration:none}
 .brand{font-size:1.87rem;letter-spacing:-.075em;font-weight:800;line-height:1;gap:.45rem}
-.brand img{width:2.8rem;height:auto}
+.brand img{width:3rem;height:3rem}
 nav{gap:clamp(1.25rem,3.1vw,3.6rem);font-size:.975rem;font-weight:500}
 nav a:hover,footer a:hover{text-decoration:underline}
 .access{color:var(--red)}
@@ -79,6 +79,7 @@ em{font-weight:400;color:var(--red)}
 h2{font-size:clamp(3.1rem,5.2vw,5rem);line-height:1;letter-spacing:-.05em;margin:0 0 1.1rem}
 .about>div:first-child{padding-right:12%}
 .about p{color:var(--sub);max-width:29rem;font-size:1.1rem}
+.wizard{display:block;width:16rem;height:16rem;margin-top:2.4rem;image-rendering:pixelated}
 details{border-block-end:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:-.032em;display:flex;justify-content:space-between;align-items:center;gap:1em;padding:1.25rem 0}
 summary::-webkit-details-marker{display:none}
@@ -101,14 +102,14 @@ h1{font-size:clamp(4.05rem,12vw,6rem);margin-block:1.4rem}
 header{min-height:5rem}
 nav{gap:1.3rem}
 .controls{margin-left:3%;margin-right:0}}
-@media(max-width:520px){.wrap{width:89%}.brand{font-size:1.54rem}.brand img{width:2.2rem}nav{font-size:.9rem}nav a:first-child{display:none}.controls{gap:.85rem}.caption{font-size:.75rem;letter-spacing:0}.controls img{width:2.65rem}details p{padding-right:0}.about>div:first-child{padding-right:0}}
+@media(max-width:520px){.wrap{width:89%}.brand{font-size:1.54rem}nav{font-size:.9rem}nav a:first-child{display:none}.controls{gap:.85rem}.caption{font-size:.75rem;letter-spacing:0}.controls img{width:2.65rem}details p{padding-right:0}.about>div:first-child{padding-right:0}}
 @media(max-width:360px){.controls{gap:.63rem}.controls img{width:2.3rem}.caption{max-width:7.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body id="top">
 <header class="wrap">
-  <a class="brand" aria-label="MPX home" href="#top"><img src="mark.svg" width="68" height="52" alt="">MPX</a>
+  <a class="brand" aria-label="MPX home" href="#top"><img src="mark.svg" width="48" height="48" alt="">MPX</a>
   <nav aria-label="Main"><a href="#player">Inside MPX</a><a class="access" href="#preview">Private preview</a></nav>
 </header>
 <main>
@@ -148,6 +149,11 @@ nav{gap:1.3rem}
   <div>
     <h2 id="inside">Inside MPX</h2>
     <p>Start with a folder of music. The indexed player gives each copy a place on your shelf and leaves the original files untouched.</p>
+    <!-- The wizard's colors, sources and origin: https://github.com/snaraj/mpx/blob/main/docs/icon.md -->
+    <picture>
+      <source media="(prefers-reduced-motion:reduce)" srcset="wizard.png">
+      <img class="wizard" src="wizard.webp" width="256" height="256" loading="lazy" alt="A pixel art wizard in a tall hat. Quavers rise from his pipe, grow and drift apart like smoke.">
+    </picture>
   </div>
   <div>
     <details open>
@@ -172,7 +178,7 @@ nav{gap:1.3rem}
 </section>
 </main>
 <footer class="wrap">
-  <a class="brand" aria-label="MPX home" href="#top"><img src="mark.svg" width="68" height="52" alt="">MPX</a>
+  <a class="brand" aria-label="MPX home" href="#top"><img src="mark.svg" width="48" height="48" alt="">MPX</a>
   <a href="#top">Back to top</a>
 </footer>
 </body>
